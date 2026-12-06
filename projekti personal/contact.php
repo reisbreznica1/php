@@ -1,3 +1,7 @@
+<?php
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,14 +14,38 @@
     
 <header>
     <nav>
-        <img src="img/logo.png" class="logo"> 
-            <div id="myLinks">
-                <a href="home.html">FAQJA KRYESORE</a> 
-                <a href="animals.html">KAFSHËT</a> 
-                <a href="about.html">RRETH NESH</a> 
-                <a href="contact.html" style="color: #FFBD31">KONTAKTI</a> 
-            </div> 
-    </nav> 
+
+        <img src="img/logo.png" class="logo">
+
+        <div id="myLinks">
+
+            <a href="home.php">
+                FAQJA KRYESORE
+            </a>
+
+            <a href="animals.php">
+                KAFSHËT
+            </a>
+
+            <a href="about.php">
+                RRETH NESH
+            </a>
+
+            <a href="contact.php">
+                KONTAKTI
+            </a>
+
+            <?php
+            if (isset($_SESSION['user_logged_in']) || isset($_SESSION['admin_logged_in'])) {
+                echo '<a href="logout.php">LOGOUT</a>';
+            } else {
+                echo '<a href="login.php">LOGIN</a>';
+            }
+            ?>
+
+        </div>
+
+    </nav>
 </header> 
     <div class="contact-html">
         <div class="contact" style="margin-top:10px; border-radius: 15px;">
