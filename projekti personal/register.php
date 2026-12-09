@@ -1,7 +1,6 @@
+
 <?php
-
 session_start();
-
 require_once 'config.php';
 
 if (isset($_SESSION['user_logged_in'])) {
@@ -26,39 +25,26 @@ if (isset($_POST['register'])) {
 
     } else {
 
-        $stmt = $conn->prepare(
-            "SELECT * FROM users WHERE username = ? OR email = ?"
-        );
-
+        $stmt = $conn->prepare("SELECT * FROM users WHERE username = ? OR email = ?");
         $stmt->execute([$username, $email]);
 
-        $exists = false;
-
-        foreach ($stmt as $row) {
-            $exists = true;
-        }
-
-        if ($exists) {
+        if ($stmt->fetch()) {
             $error = "Username or email already exists.";
 
         } else {
 
-            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+            $password = password_hash($password, PASSWORD_DEFAULT);
 
-            $stmt = $conn->prepare(
-                "INSERT INTO users (username, email, password)
-                VALUES (?, ?, ?)"
-            );
-
-            $stmt->execute([$username, $email, $hashed_password]);
+            $stmt = $conn->prepare("INSERT INTO users (username, email, password) VALUES (?, ?, ?)");
+            $stmt->execute([$username, $email, $password]);
 
             header("Location: login.php?registered=success");
             exit;
         }
     }
 }
-
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">

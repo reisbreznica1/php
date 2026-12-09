@@ -85,7 +85,7 @@ session_start();
         Dëshironi të zbuloni më shumë rreth historisë sonë,
         misionit dhe aktiviteteve të mrekullueshme që ofrojmë në fermë?
 
-        <a href="about.html" class="about-inline-link">
+        <a href="about.php" class="about-inline-link">
             Mëso më shumë rreth nesh →
         </a>
 
@@ -157,19 +157,19 @@ session_start();
                 </li>
 
                 <li>
-                    <a href="animals.html">
+                    <a href="animals.php">
                         Kafshët
                     </a>
                 </li>
 
                 <li>
-                    <a href="about.html">
+                    <a href="about.php">
                         Rreth Nesh
                     </a>
                 </li>
 
                 <li>
-                    <a href="contact.html">
+                    <a href="contact.php">
                         Kontakti
                     </a>
                 </li>

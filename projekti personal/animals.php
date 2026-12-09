@@ -172,10 +172,10 @@ session_start();
         <div class="footer-section footer-links">
             <h3>Menuja</h3>
             <ul>
-                <li><a href="home.html">Faqja Kryesore</a></li>
-                <li><a href="animals.html">Kafshët</a></li>
-                <li><a href="about.html">Rreth Nesh</a></li>
-                <li><a href="contact.html">Kontakti</a></li>
+                <li><a href="home.php">Faqja Kryesore</a></li>
+                <li><a href="animals.php">Kafshët</a></li>
+                <li><a href="about.php">Rreth Nesh</a></li>
+                <li><a href="contact.php">Kontakti</a></li>
             </ul>
         </div>
 

@@ -9,7 +9,7 @@ if (isset($_POST['send'])) {
     $email = $_POST['email'];
     $text = $_POST['message'];
 
-    if ($name && $email && $text) {
+    if (!empty($name) && !empty($email) && !empty($text)) {
 
         $stmt = $conn->prepare("INSERT INTO messages (name, email, message) VALUES (?, ?, ?)");
         $stmt->execute([$name, $email, $text]);
@@ -244,7 +244,7 @@ if (isset($_POST['send'])) {
                 Dëshironi të vazhdoni të shfletoni faqen tonë?
             </p>
 
-            <a href="contact.html" class="success-button">
+            <a href="contact.php" class="success-button">
                 <i class="fa-solid fa-arrow-left"></i>
                 KTHEHU TE KONTAKTI
             </a>

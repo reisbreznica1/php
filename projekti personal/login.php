@@ -9,7 +9,7 @@ if (isset($_POST['login'])) {
     $username = trim($_POST['username']);
     $password = $_POST['password'];
 
-    if ($username === "admin" && $password === "admin") {
+    if ($username === "admin" && $password === "qwertyuiopasdfghjklzxcvbnm") {
         session_regenerate_id(true);
         $_SESSION['admin_logged_in'] = true;
 

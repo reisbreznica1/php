@@ -1,5 +1,5 @@
-<?php
 
+<?php
 session_start();
 
 if (!isset($_SESSION['admin_logged_in'])) {
@@ -23,7 +23,4 @@ if (isset($_POST['delete']) && isset($_POST['id']) && is_numeric($_POST['id'])) 
 
     header("Location: messages.php?deleted=error");
     exit;
-
 }
-
-?>

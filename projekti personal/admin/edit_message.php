@@ -1,5 +1,5 @@
-<?php
 
+<?php
 session_start();
 
 if (!isset($_SESSION['admin_logged_in'])) {
@@ -19,21 +19,16 @@ $id = (int) $_GET['id'];
 $stmt = $conn->prepare("SELECT * FROM messages WHERE id = ?");
 $stmt->execute([$id]);
 
-$message_found = false;
+$row = $stmt->fetch();
 
-foreach ($stmt as $row) {
-
-    $name = $row['name'];
-    $email = $row['email'];
-    $message = $row['message'];
-
-    $message_found = true;
-}
-
-if (!$message_found) {
+if (!$row) {
     header("Location: messages.php");
     exit;
 }
+
+$name = $row['name'];
+$email = $row['email'];
+$message = $row['message'];
 
 if (isset($_POST['update'])) {
 
@@ -41,16 +36,12 @@ if (isset($_POST['update'])) {
     $email = $_POST['email'];
     $message = $_POST['message'];
 
-    $stmt = $conn->prepare(
-        "UPDATE messages SET name = ?, email = ?, message = ? WHERE id = ?"
-    );
-
+    $stmt = $conn->prepare("UPDATE messages SET name = ?, email = ?, message = ? WHERE id = ?");
     $stmt->execute([$name, $email, $message, $id]);
 
     header("Location: messages.php");
     exit;
 }
-
 ?>
 
 <!DOCTYPE html>
